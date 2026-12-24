@@ -5,9 +5,12 @@ import {shadowCode} from '../render/shadows.js'
 
 // A person other than Rook brings their own painted face (features.js).
 // `accent`, for a person other than Rook, recolours the turquoise of the
-// back print as their own colour, keeping its light and dark.
-export function layers(uniforms, portrait = features, accent = null) {
+// back print as their own colour, keeping its light and dark. `banana`
+// is Peely's flag: the same lighting, pushed to saturated cartoon colour
+// so the yellow peel stays yellow in the city's dusk.
+export function layers(uniforms, portrait = features, accent = null, banana = false) {
   const defines = {}
+  if(banana) defines.BANANA=1
   if(uniforms.lightCount) defines.CITY_LIGHTS=1
   if(uniforms.panelCast) defines.PANELS=1
   if(uniforms.solar_low?.value) defines.SINGLE_SAMPLE=1
@@ -452,6 +455,12 @@ void main(){
   float pressure=hair?.44:skin?.42:metal?.28:.65;
   float grain=1.+.114*tooth+.10*fibre*(1.-.63*ss(.11,.82,lamp));
   c*=mix(1.,grain,pressure*paint);
+  #ifdef BANANA
+  // Peely: saturate and lift what the dusk lighting muted, so the peel,
+  // shirt and gloves read as flat cartoon colour against the city.
+  c=mix(vec3(luma(c)),c,1.42)*1.12;
+  c+=vec3(.030,.018,-.012)*(1.-night);
+  #endif
   // The opaque figure leaves a coverage mask for the final ink pass.
   gl_FragColor=vec4(max(c,vec3(.005)),0.);
 }

@@ -12,6 +12,17 @@ import { cavities } from './occlusion.js'
 // the costly part of making a person, and needs nothing of the page, so
 // others in the city have theirs cut in a worker (cut-worker.js, away()).
 export function cut(table, look = {}) {
+  // A person who brings their own body (Peely's banana) is cut whole:
+  // no scan, jacket, hair or shoes of the figure they replace. The
+  // NONE part keeps outfit changes from repainting them.
+  if (look.body) {
+    table.wear(NONE)
+    look.body(table)
+    table.wear(NONE)
+    const sewn = table.sew()
+    cavities(sewn.geometry)
+    return sewn
+  }
   figure(table, look)
   table.wear(COAT)
   tailor(table)

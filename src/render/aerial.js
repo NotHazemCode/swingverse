@@ -32,8 +32,8 @@ vec3 air(vec3 rgb, vec3 worldPoint){
     float topB = max(rgb.r,max(rgb.g,rgb.b));
     // A far row stands in the open light whatever shade the viewer is in.
     float lateB = mix(night,mist.y,shelfB);
-    vec3 shadeFlatB = mix(vec3(.47,.37,.72),vec3(.07,.09,.235),lateB);
-    vec3 litFlatB = vec3(1.02,.70,.52);
+    vec3 shadeFlatB = mix(vec3(.42,.26,.84),vec3(.04,.06,.30),lateB);
+    vec3 litFlatB = vec3(1.08,.62,.38);
     #ifdef FACETS
       // The flat a block takes comes from which way its wall faces, not
       // from what is drawn on it, so a wall of windows is one tone.
@@ -62,13 +62,13 @@ vec3 air(vec3 rgb, vec3 worldPoint){
   float hazeB = 1.-exp(-depthB*(1.-.235*towerB));
   hazeB = 1.-(1.-hazeB)*(1.-.55*mist.x*shelfB*sqrt(shelfB));
   float acrossB=smoothstep(-.46,.64,rayB.x);
-  vec3 eastB = mix(vec3(.286,.483,.628),vec3(.383,.36,.639),acrossB);
-  vec3 glowB = mix(eastB,vec3(.72,.42,.496),sunsetB);
-  glowB = mix(glowB, vec3(.877,.48,.546),sunsetB*roofB);
-  glowB = mix(glowB,vec3(.54,.629,.825)+vec3(.42,.045,-.16)*sunsetB,horizonB*(.55+.42*roofB));
-  glowB = mix(glowB, mix(vec3(.256,.4,.547),vec3(.407,.307,.524),acrossB),lowerB*.57);
+  vec3 eastB = mix(vec3(.16,.48,.72),vec3(.34,.26,.76),acrossB);
+  vec3 glowB = mix(eastB,vec3(.82,.32,.48),sunsetB);
+  glowB = mix(glowB, vec3(.98,.40,.50),sunsetB*roofB);
+  glowB = mix(glowB,vec3(.40,.62,.95)+vec3(.55,.02,-.22)*sunsetB,horizonB*(.55+.42*roofB));
+  glowB = mix(glowB, mix(vec3(.14,.38,.66),vec3(.42,.22,.62),acrossB),lowerB*.57);
   glowB += vec3(.202,.174,.133)*haloB*(.25+roofB*.75);
-  vec3 darkB = mix(vec3(.095,.102,.249),vec3(.235,.208,.45),roofB);
+  vec3 darkB = mix(vec3(.05,.07,.32),vec3(.20,.14,.56),roofB);
   darkB += vec3(.28,.105,.024)*haloB;
   vec3 fogB = mix(glowB,darkB,night);
   // From the observation deck the open air above a roof is clear.
@@ -76,15 +76,19 @@ vec3 air(vec3 rgb, vec3 worldPoint){
   // illuminated upper stories from those pools, even a mile away.
   float layerB = smoothstep(-36.,345.,worldPoint.y+.155*reachB);
   float rakeB = smoothstep(.27,.99,westB);
-  vec3 inkB = mix(vec3(.072,.139,.335),vec3(.172,.107,.295),acrossB);
-  vec3 highB = mix(vec3(.274,.486,.742),vec3(.501,.347,.632),acrossB);
+  vec3 inkB = mix(vec3(.03,.12,.42),vec3(.20,.06,.38),acrossB);
+  vec3 highB = mix(vec3(.16,.48,.88),vec3(.58,.26,.72),acrossB);
   vec3 shadeB = mix(inkB,highB,.12+.85*layerB);
-  vec3 rimB = mix(vec3(.203,.132,.315),vec3(.814,.325,.418),layerB);
+  vec3 rimB = mix(vec3(.24,.08,.42),vec3(.96,.24,.40),layerB);
   vec3 sunsetAirB = mix(shadeB,rimB,rakeB);
   sunsetAirB += vec3(.366,.196,.067)*haloB*(.14+.86*layerB);
-  vec3 indigoB = mix(vec3(.044,.061,.194),vec3(.12,.158,.375),layerB);
+  vec3 indigoB = mix(vec3(.02,.04,.26),vec3(.08,.14,.48),layerB);
   indigoB += vec3(.223,.071,.041)*haloB;
   fogB=mix(fogB,mix(sunsetAirB,indigoB,night),deckB*(1.-smoothstep(1170.,2670.,reachB)));
+  // The fog itself is coloured, never grey: rose toward the sun,
+  // violet-blue away from it, pushed away from its own grey.
+  float fogGreyB=dot(fogB,vec3(.265,.61,.125));
+  fogB=max(vec3(0.),fogGreyB+(fogB-fogGreyB)*1.30);
   float glimmerB=smoothstep(.45,1.31,max(rgb.r,max(rgb.g,rgb.b)));
   float preserveB=.17*clamp(max(rgb.r,max(rgb.g,rgb.b))-1.,0.,1.);
   preserveB+=glimmerB*towerB*(.295+.35*night);
@@ -94,7 +98,7 @@ vec3 air(vec3 rgb, vec3 worldPoint){
   if(mist.x>0.){
     float dropB = max(0.,cameraPosition.y-worldPoint.y);
     float sunkB = mist.x*.7*(1.-exp(-dropB*.011))*exp(-max(0.,worldPoint.y+21.)*.029);
-    vec3 mistB = mix(mix(vec3(.37,.41,.80),vec3(.72,.42,.64),forwardB),vec3(.065,.10,.30),night);
+    vec3 mistB = mix(mix(vec3(.28,.34,.95),vec3(.84,.32,.66),forwardB),vec3(.03,.07,.38),night);
     washedB = mix(washedB,mistB,sunkB*(1.-min(1.,preserveB+.5*glimmerB)));
   }
   // Against the light each row of buildings is a paler, flatter shape
@@ -104,7 +108,7 @@ vec3 air(vec3 rgb, vec3 worldPoint){
   if(mist.x>0.){
     float burnB = mist.x*sunsetB*(1.-night)*(1.-exp(-max(0.,reachB-30.)*.0026));
     float shadedB = 1.-smoothstep(.3,.62,max(washedB.r,max(washedB.g,washedB.b)));
-    vec3 emberB = mix(vec3(.80,.47,.60),vec3(1.06,.68,.55),haloB);
+    vec3 emberB = mix(vec3(.92,.36,.58),vec3(1.14,.58,.40),haloB);
     burntB = mix(washedB,emberB,.66*burnB*shadedB*(1.-min(1.,preserveB)));
   }
   return burntB;

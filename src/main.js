@@ -692,7 +692,8 @@ function realtime(ctx,game,wardrobe){
       dancing.watch()
       ui.feel?.(game.motor.action)
       stats?.step(input,ui.device,game.motor.action,game.challengeOn,game.finished,beat,clock)
-      dailyMissions.step(game.motor.action,game.challengeOn,game.finished,beat)
+      dailyMissions.step(game.motor.action,game.challengeOn,game.finished,beat,
+        {night:state.night,dancing:dancing.on,height:game.motor.position.y,mark:race.mark})
       attempts?.step(!!(input.x||input.y||input.jump||input.grip||input.dive),beat)
       if(courseRace)courseAttempts?.step(!!(input.x||input.y||input.jump||input.grip||input.dive),beat)
       pending-=beat
