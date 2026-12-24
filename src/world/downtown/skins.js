@@ -1,59 +1,57 @@
 // Facing materials of the high-rise quarter: [wall type, body, accent].
 // Limestone and terracotta for the older stepped towers, coloured curtain
 // wall for the newer ones, brick for whatever was left standing between.
-// Bodies and accents are pushed well away from grey: the quarter reads
-// saturated, terracotta, teal and violet rather than washed stone.
 export const stone = {
-  ivory:    ['deco', 0xe1c198, 0x2e8287],
-  honey:    ['deco', 0xdf9d56, 0x3f7291],
-  rosewood: ['deco', 0xba5f52, 0xf2b154],
-  graphite: ['deco', 0x545577, 0xf8b13e],
-  verdite:  ['deco', 0x428480, 0xfdbf61],
-  clay:     ['deco', 0xd87541, 0x3f848d],
-  mauve:    ['deco', 0x936185, 0xf8bb6b],
-  slate:    ['deco', 0x374d78, 0xeaa042]
+  ivory:    ['deco', 0xd9c2a4, 0x3f7c80],
+  honey:    ['deco', 0xcf9f6c, 0x4a6f86],
+  rosewood: ['deco', 0xa7655c, 0xe2b36f],
+  graphite: ['deco', 0x55566f, 0xe6b25f],
+  verdite:  ['deco', 0x4f7f7c, 0xedc07c],
+  clay:     ['deco', 0xc27a55, 0x4d7f86],
+  mauve:    ['deco', 0x8a6680, 0xe9bd83],
+  slate:    ['deco', 0x3d4d6c, 0xd8a25e]
 }
 export const curtain = {
-  lagoon:   ['glass', 0x198491, 0x9ddbc5],
-  cobalt:   ['glass', 0x23509c, 0xc6bfdf],
-  orchid:   ['glass', 0x8156a3, 0xf3bca4],
-  ember:    ['glass', 0xab5950, 0xfec387],
-  mist:     ['glass', 0x7ea6b1, 0xd4e2ca],
-  night:    ['glass', 0x263a6b, 0xe9a562],
-  moss:     ['glass', 0x407f67, 0xe1d58e],
-  smoke:    ['glass', 0x6b6488, 0xefb497]
+  lagoon:   ['glass', 0x2f7d86, 0xa9d6c6],
+  cobalt:   ['glass', 0x2f4f86, 0xc6c1d8],
+  orchid:   ['glass', 0x7b5c94, 0xe7bfae],
+  ember:    ['glass', 0x9a5f58, 0xf0c59a],
+  mist:     ['glass', 0x86a3ab, 0xd6e0cf],
+  night:    ['glass', 0x2c3a5e, 0xd9a877],
+  moss:     ['glass', 0x4c7a68, 0xdcd3a0],
+  smoke:    ['glass', 0x6b6680, 0xe2b7a2]
 }
 export const frame = {
-  bronze:   ['office', 0x714c50, 0xe99749],
-  pewter:   ['office', 0x7d84a0, 0xe8a86c],
-  oxide:    ['office', 0xa4533f, 0xedb77c],
-  harbor:   ['office', 0x3b6285, 0xd5b489],
-  olive:    ['office', 0x607a59, 0xdec07c],
-  plum:     ['office', 0x624271, 0xf2a561]
+  bronze:   ['office', 0x6a4f52, 0xd69a62],
+  pewter:   ['office', 0x7f8499, 0xd9ab7f],
+  oxide:    ['office', 0x93584a, 0xe0b98e],
+  harbor:   ['office', 0x44607a, 0xcdb596],
+  olive:    ['office', 0x64775f, 0xd6c08f],
+  plum:     ['office', 0x5d4668, 0xe0a877]
 }
 export const suite = {
-  linen:    ['suite', 0xe1a473, 0x3f5779],
-  coral:    ['suite', 0xe1785e, 0x366474],
-  lilac:    ['suite', 0xa27694, 0xe48656],
-  sage:     ['suite', 0x8a9d73, 0x874554]
+  linen:    ['suite', 0xd3a783, 0x45566f],
+  coral:    ['suite', 0xcb7f6c, 0x40616d],
+  lilac:    ['suite', 0x9a7a90, 0xcf8b68],
+  sage:     ['suite', 0x8c9a7c, 0x7a4a55]
 }
 export const arcade = {
-  garnet:   ['arc', 0xba4349, 0xe7a168],
-  marble:   ['arc', 0xd5a986, 0x8a4657],
-  teal:     ['arc', 0x437e86, 0xf3b162]
+  garnet:   ['arc', 0xa24c50, 0xd7a47b],
+  marble:   ['arc', 0xcbab92, 0x7d4c58],
+  teal:     ['arc', 0x4f7a80, 0xe3b37a]
 }
 export const brick = {
-  claret:   ['home', 0x993748, 0x5b8692],
-  umber:    ['home', 0xa15132, 0xdc8050],
-  cherry:   ['home', 0xd85442, 0x336882],
-  sand:     ['home', 0xd19766, 0x9b4b52],
-  raisin:   ['home', 0x6e405e, 0xcc774b],
-  iron:     ['mill', 0x745261, 0xc8944d],
-  cinnabar: ['mill', 0xcd4f3e, 0x6d475a],
-  ochre:    ['mill', 0xcc7c45, 0x2b6983],
-  wheat:    ['stack', 0xd58c56, 0x763c59],
-  maple:    ['stack', 0xc26749, 0x327583],
-  dusk:     ['stack', 0x83506b, 0x985156]
+  claret:   ['home', 0x863f4b, 0x64838c],
+  umber:    ['home', 0x90563f, 0xc88562],
+  cherry:   ['home', 0xbd5d50, 0x3f6578],
+  sand:     ['home', 0xc49a76, 0x8b5156],
+  raisin:   ['home', 0x66445a, 0xb97c5c],
+  iron:     ['mill', 0x6e5560, 0xbb9562],
+  cinnabar: ['mill', 0xb3584b, 0x664a58],
+  ochre:    ['mill', 0xba8058, 0x386578],
+  wheat:    ['stack', 0xc48f68, 0x6b4156],
+  maple:    ['stack', 0xaf6d57, 0x40717b],
+  dusk:     ['stack', 0x7a5568, 0x8a565a]
 }
 export const tall = [stone, curtain, frame]
 export const low = [...Object.values(brick), ...Object.values(suite), ...Object.values(arcade)]
