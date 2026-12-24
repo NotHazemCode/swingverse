@@ -14,6 +14,7 @@ import {multiplayer} from './game/multiplayer.js'
 import {haptics} from './game/input/haptics.js'
 import {study} from './study.js'
 import {playStats} from './game/stats.js'
+import {missions} from './game/missions.js'
 import {raceAttempts} from './game/attempts.js'
 import {course as chosen} from './game/routes/chosen.js'
 import {lookOf,looks} from './game/look.js'
@@ -224,6 +225,7 @@ function realtime(ctx,game,wardrobe){
   // Both records carry the look played in: three short ids, nothing more.
   const looking=()=>lookOf(wardrobe)
   const stats=playStats(looking)
+  const dailyMissions=missions()
   const {state,race}=game
   // Jelly Games' card (jelly/), in a build that has it, once loaded, and the
   // seconds of play on this visit, which it asks for.
@@ -690,6 +692,7 @@ function realtime(ctx,game,wardrobe){
       dancing.watch()
       ui.feel?.(game.motor.action)
       stats?.step(input,ui.device,game.motor.action,game.challengeOn,game.finished,beat,clock)
+      dailyMissions.step(game.motor.action,game.challengeOn,game.finished,beat)
       attempts?.step(!!(input.x||input.y||input.jump||input.grip||input.dive),beat)
       if(courseRace)courseAttempts?.step(!!(input.x||input.y||input.jump||input.grip||input.dive),beat)
       pending-=beat
