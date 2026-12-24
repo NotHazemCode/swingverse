@@ -15,6 +15,7 @@ import { director } from './phases.js'
 import { figureShadows } from './shade.js'
 import { bounded } from './bounded.js'
 import { dance } from './dance.js'
+import { look as banana } from './people/banana.js'
 
 const u = value => ({value})
 
@@ -23,7 +24,7 @@ const u = value => ({value})
 function assemble(asset, uniforms, look, sewn = null) {
   const table = cuttingTable(asset)
   uniforms.scan = u(table.source.material.map)
-  const actor = table.finish(layers(uniforms, look.portrait, look.accent), sewn ?? cut(table, look))
+  const actor = table.finish(layers(uniforms, look.portrait, look.accent, !!look.banana), sewn ?? cut(table, look))
   if (look.accent) accent(actor, look.accent)
   actor.castShadow = true
   actor.customDepthMaterial = depth(uniforms)
@@ -58,12 +59,14 @@ function accent(actor, hex) {
 }
 
 // Work in local space with the feet on the floor and forward along +Z.
-// `look` is a person other than Rook: their face, skin, hair and painted
-// features (see people/). Without one, the player is Rook. `sewn`, if
-// given, is their figure cut already (cut.js, away()).
-export function makePlayer(asset, shared = {}, look = {}, sewn = null) {
+// `look` is a person other than Peely: their face, skin, hair and painted
+// features (see people/). Without one, the player is Peely the banana,
+// cut on the scene pack's rig in Rook's old slot. `sewn`, if given, is
+// their figure cut already (cut.js, away()).
+export function makePlayer(asset, shared = {}, look = null, sewn = null) {
+  if (!look || !Object.keys(look).length) look = banana
   const root = new T.Group()
-  root.name = 'Rook'
+  root.name = look.banana ? 'Peely' : 'Rook'
   root.add(asset.scene)
   // A person may stand a little taller or shorter: the drawn figure only.
   if (look.height) asset.scene.scale.setScalar(look.height)
@@ -74,6 +77,8 @@ export function makePlayer(asset, shared = {}, look = {}, sewn = null) {
     look:u(new T.Vector4()), motion:u(new T.Vector4()), recognition:u(new T.Vector3()),
     flow:u(new T.Vector3()), curlLag:u(new T.Vector3()), damp:u(new T.Vector2(-1e4,0))
   }
+  // Peely's flag for the shader (layers.js turns it into BANANA).
+  uniforms.banana = u(look.banana ? 1 : 0)
   const {actor,bones,bind,exits} = assemble(asset,uniforms,look,sewn)
   // Its own shadow from fewer triangles, once play has begun (shade.js).
   figureShadows.add(actor)

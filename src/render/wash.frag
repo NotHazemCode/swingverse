@@ -109,7 +109,7 @@ void main(){
       room<.73?vec3(.9,.97,1.1):room<.83?vec3(.5,.95,1.06):
       room<.91?vec3(1.14,.56,.84):room<.95?vec3(.78,1.06,.56):vec3(1.2,.52,.3);
     float watching=room>=.73&&room<.83?.78+.22*step(.42,fract(time*(.7+2.6*second)+room*9.)):1.;
-    base=mix(base,gray(base)*lamp*1.18,tone.w*.66);
+    base=mix(base,gray(base)*lamp*1.32,tone.w*.72);
     glow*=mix(1.,(.52+.95*second)*watching,tone.w);
   }
 #endif
@@ -135,14 +135,14 @@ void main(){
   exposure+=silk*.78*smoothstep(.05,.5,-sunDot);
   float brightness=bright*exposure;
   // Blue skylight, red brick bounce, the reflected blue of the street.
-  vec3 irradiance=mix(vec3(.478,.343,.452),vec3(.54,.713,.876),openSky);
-  irradiance=mix(irradiance,vec3(.212,.246,.505)+vec3(.086,.106,.19)*openSky,night);
+  vec3 irradiance=mix(vec3(.55,.28,.50),vec3(.42,.70,.95),openSky);
+  irradiance=mix(irradiance,vec3(.14,.20,.60)+vec3(.05,.10,.24)*openSky,night);
   irradiance*=mix(vec3(.768,.779,.897),vec3(1.),above);
   float bounced=clamp(-sunDot*.35+.38,0.,1.);
   vec3 bounce=mix(vec3(.046,.019,.042),vec3(.013,.098,.158),smoothstep(-6.,7.,p.y)*bounced);
   vec3 ambient=base*irradiance+bounce*(.48+base*.7);
   ambient+=vec3(.064,.009,.026)*max(0.,n.x)*(.52+.48*above)*(1.-night);
-  vec3 sunColor=mix(vec3(.902,.617,.39),vec3(.917,.52,.221),paint);
+  vec3 sunColor=mix(vec3(.95,.56,.30),vec3(.98,.46,.14),paint);
   vec3 direct=brightness*(base+.067)*sunColor;
   float geometric=max(0.,dot(N,normalize(eye+sun)));
   float radial=dot(n,normalize(eye+sun));
@@ -150,10 +150,10 @@ void main(){
   float ribbon=smoothstep(.14,.37,specular+chisel*.29+b.b*.04);
   float kiss=smoothstep(.935,.995,geometric+chisel*.035);
   float tap=spec*mix(specular,mix(ribbon*.72,specular,.52)+kiss*.18,paint);
-  vec3 skyglaze=vec3(.163,.277,.431)*spec*(.125+openSky+.24*night)*(.38+rim);
+  vec3 skyglaze=vec3(.10,.26,.52)*spec*(.125+openSky+.24*night)*(.38+rim);
   float rose=pow(peak,6.);
-  vec3 solar=vec3(1.56,.767,.34)*bright*max(solid,silk*.82);
-  vec3 glints=solar*(1.545*tap+rim*rim*(.062+spec*.45+rose*.29));
+  vec3 solar=vec3(1.68,.72,.26)*bright*max(solid,silk*.82);
+  vec3 glints=solar*(1.78*tap+rim*rim*(.08+spec*.55+rose*.36));
 #if defined(CARD) && !defined(CARD_TRANSPARENT)
   if(k==8)glints*=smoothstep(.62,1.,mark.a);
 #endif
@@ -218,7 +218,7 @@ void main(){
   vec3 lampPool=vec3(0.);
   float poolRim=0.;
   if(lightCount>0 && dist<50.){
-    lampPool=lamplight(p,n,eye,base,spec)*(.49+.69*night)*(1.-smoothstep(30.,50.,dist));
+    lampPool=lamplight(p,n,eye,base,spec)*(.63+.88*night)*(1.-smoothstep(30.,50.,dist));
     if(screens){
       float pool=gray(lampPool);
       poolRim=smoothstep(.003,.02,pool)*(1.-smoothstep(.04,.26,pool));
@@ -293,7 +293,11 @@ void main(){
   vec3 raw = base*(vec3(.52,.51,.53)*(.6+.64*openSky)+bright*facing*vec3(.85,.76,.65))+.012+glints*.57;
   lit=mix(raw,lit,paint);
   lit*=grip;
-  lit=mix(lit,base*max(1.,glow),clamp(glow,0.,1.));
+  lit=mix(lit,base*max(1.12,glow*1.18),clamp(glow,0.,1.));
+  // Saturated wash: lit and shaded masonry alike are pushed away
+  // from grey, so the city's colour survives its own light.
+  float washGrey=gray(lit);
+  lit=max(vec3(0.),washGrey+(lit-washGrey)*1.14);
   /* finish */
   // A cool shadow on the masonry picks up the same copper as the
   // high windows on the opposite side of the avenue.

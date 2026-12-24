@@ -270,6 +270,12 @@ void main(){
     work*=1.-figure*pen*(1.-orange*.69)*vec3(.26,.3,.32);
     work+=figure*orange*vec3(.064,.012,.0);
   }
+  // Vibrance for the city: muted colours are pushed furthest from grey,
+  // already saturated ones barely move, and the figure is left as drawn.
+  float vibGrey=gray(work);
+  float vibSpread=max(work.r,max(work.g,work.b))-min(work.r,min(work.g,work.b));
+  float satGain=mix(1.28,1.08,clamp(vibSpread*1.6,0.,1.));
+  work=max(vec3(0.),vibGrey+(work-vibGrey)*mix(1.,satGain,1.-actorMask));
   work=edgeActor(work,p,z);
   work=impressionInk(work,p,q,dots,grain);
   if(extra.x>.001)work=flourishes(work,p,grain);
