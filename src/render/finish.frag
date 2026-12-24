@@ -231,7 +231,7 @@ void main(){
   float halo=gray(veil);
   float raster=mix(1.,.5+1.3*smoothstep(-.12,.2,dots+.4*halo),press.w*smoothstep(.02,.1,halo)*(1.-smoothstep(.2,.6,halo))*step(z,3000.));
   veil=mix(vec3(halo),veil,1.+.5*press.w)*raster;
-  work+=veil*(.39+.12*night)*(1.-.36*clamp(work,0.,1.));
+  work+=veil*(.62+.35*night)*(1.-.28*clamp(work,0.,1.));
   work=(work-.42)*vec3(1.047,1.049,1.06)+vec3(.429,.431,.429);
   work=mix(vec3(gray(work)),work,1.011);
   // Cool the shadow side as the warm window lights stretch into strokes.
@@ -256,8 +256,8 @@ void main(){
     float lamp=smoothstep(.253,.781,light);
     float opal=smoothstep(.025,.19,work.b-work.r);
     vec3 stroke=vec3(.018,.064,.117)*opal*(.38+.62*smoothstep(.34,.72,work.b));
-    vec3 indigo=work*vec3(.689,.765,.864)+vec3(-.013,-.004,-.012);
-    vec3 cyan=vec3(.027,.213,.303)*opal*(1.-.52*smoothstep(.65,1.05,light));
+    vec3 indigo=work*vec3(.78,.58,.92)+vec3(.02,-.01,.03);
+    vec3 cyan=vec3(.06,.34,.46)*opal*(1.-.45*smoothstep(.65,1.05,light));
     indigo+=stroke*(.34+.88*lamp);
     vec3 back=mix(indigo,work+cyan,lamp);
     work=mix(work,back,dusk);

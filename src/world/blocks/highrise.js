@@ -278,6 +278,19 @@ function facade(ctx,b,r,kit,p,shape,i,base) {
     }
     b.box(doorX,y+2.56,.583,2.614,.115,1.25,p.glaze)
   }
+  // Miami/Vice neon: vertical strips on the edges of some towers.
+  // Negative glow keeps them quiet by day and lit at night (wash.frag).
+  if(!base && main && h>18 && q.seed%10<4){
+    const neon=[{kind:'light',color:[.14,1.32,1.48],glow:-2.0},
+      {kind:'light',color:[1.45,.18,.78],glow:-2.0},
+      {kind:'light',color:[.78,.22,1.45],glow:-2.0}][Math.abs(q.seed)%3]
+    const stripW=.35+.25*(Math.abs(q.seed)%3)/2
+    for(const side of [-1,1]){
+      const x=side*(width*.5-stripW*.5-.12)
+      b.box(x,(y+high)*.5,.38,stripW,h*.92,.08,neon)
+    }
+    b.box(0,high-.35,.38,width*.96,.28,.08,neon)
+  }
   for(const k of [b,kit.upper,kit.matte])k.pop()
   kit.cut()
 }

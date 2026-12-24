@@ -105,12 +105,10 @@ void main(){
     // most amber, some paper white, a television, a neon sign next door.
     float room=fract(dot(floor(vTint*255.+.5),vec3(.1031,.11369,.13787))+glow*7.31);
     float second=fract(room*17.37+.31);
-    vec3 lamp=room<.6?mix(vec3(1.12,.74,.42),vec3(1.1,.9,.6),second):
-      room<.73?vec3(.9,.97,1.1):room<.83?vec3(.5,.95,1.06):
-      room<.91?vec3(1.14,.56,.84):room<.95?vec3(.78,1.06,.56):vec3(1.2,.52,.3);
-    float watching=room>=.73&&room<.83?.78+.22*step(.42,fract(time*(.7+2.6*second)+room*9.)):1.;
-    base=mix(base,gray(base)*lamp*1.18,tone.w*.66);
-    glow*=mix(1.,(.52+.95*second)*watching,tone.w);
+    vec3 lamp=room<.28?vec3(1.45,.18,.78):room<.54?vec3(.14,1.32,1.48):room<.74?vec3(.78,.22,1.45):room<.86?vec3(1.38,.66,.20):vec3(.95,.98,1.25);
+    float watching=room>=.54&&room<.74?.78+.22*step(.42,fract(time*(.7+2.6*second)+room*9.)):1.;
+    base=mix(base,gray(base)*lamp*1.28,tone.w*.82);
+    glow*=mix(1.,(1.05+1.15*second)*watching,tone.w);
   }
 #endif
   float strength=mix(1.,.45,glass);
@@ -136,7 +134,7 @@ void main(){
   float brightness=bright*exposure;
   // Blue skylight, red brick bounce, the reflected blue of the street.
   vec3 irradiance=mix(vec3(.478,.343,.452),vec3(.54,.713,.876),openSky);
-  irradiance=mix(irradiance,vec3(.212,.246,.505)+vec3(.086,.106,.19)*openSky,night);
+  irradiance=mix(irradiance,vec3(.22,.08,.38)+vec3(.20,.06,.30)*openSky,night);
   irradiance*=mix(vec3(.768,.779,.897),vec3(1.),above);
   float bounced=clamp(-sunDot*.35+.38,0.,1.);
   vec3 bounce=mix(vec3(.046,.019,.042),vec3(.013,.098,.158),smoothstep(-6.,7.,p.y)*bounced);
@@ -255,8 +253,8 @@ void main(){
     vec2 az=ray.xz*inversesqrt(dot(ray.xz,ray.xz)+.0001);
     float west=dot(az,normalize(sun.xz))*.5+.5;
     west*=west;
-    vec3 low=mix(mix(vec3(.46,.47,.90),vec3(1.42,.60,.34),west),vec3(.15,.19,.46)+vec3(.34,.10,.05)*west,night);
-    vec3 high=mix(vec3(.20,.24,.58),vec3(.05,.07,.21),night);
+    vec3 low=mix(mix(vec3(.65,.28,.85),vec3(1.52,.38,.42),west),vec3(.28,.12,.52)+vec3(1.05,.22,.50)*west,night);
+    vec3 high=mix(vec3(.26,.08,.52),vec3(.08,.03,.22),night);
     float steps=floor(atan(ray.x,ray.z)*7.+floor(p.y*.035)*1.7);
     float skyline=-.1+.2*fract(sin(steps*12.9898)*43758.5453);
     vec3 mirror=mix(low,high,smoothstep(.02,.62,ray.y));
