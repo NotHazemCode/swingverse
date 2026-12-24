@@ -81,7 +81,7 @@ vec3 wetPaper(vec3 color,vec2 p,float z){
   float grazing=1.-max(.018,-dot(normalize(q),up));
   float sun=pow(max(0.,dot(normalize(ray),sunRay)),7.);
   vec3 painted=mix(vec3(.321,.432,.64),vec3(1.,.687,.553),sun);
-  vec3 fallback=mix(painted,vec3(.096,.144,.292),night);
+  vec3 fallback=mix(painted,vec3(.42,.12,.38),night);
   vec3 sampleColor=poolRay(q,ray,fallback,bristle.r);
   float edge=smoothstep(.445,.65,wet.r)*(1.-smoothstep(.65,.811,wet.r));
   float weight=deposit*(.167+.409*grazing)*(1.-smoothstep(19.,35.,z));

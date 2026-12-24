@@ -610,6 +610,21 @@ export function shops(low=false){
       }
     }else if(f.store==='entry'||f.store==='stoop')lobby(d)
     else service(d)
+    // Miami/Vice neon: Art Deco blade sign on some shopfronts.
+    // Negative glow: quiet by day, lit at night (wash.frag).
+    if(f.store==='retail' && rand()<.55){
+      const neon=[{kind:'light',color:[1.45,.18,.78],glow:-2.0},
+        {kind:'light',color:[.14,1.32,1.48],glow:-1.9},
+        {kind:'light',color:[.78,.22,1.45],glow:-2.2}][Math.floor(rand()*3)]
+      const sx=(rand()<.5?-1:1)*(f.width*.5-.55)
+      b.box(sx,4.6,.55,.72,3.4,.14,black)
+      b.box(sx,6.32,.63,.8,.09,.06,neon)
+      b.box(sx,2.88,.63,.8,.09,.06,neon)
+      b.box(sx-.36,4.6,.63,.09,3.5,.06,neon)
+      b.box(sx+.36,4.6,.63,.09,3.5,.06,neon)
+      for(let j=0;j<5;j++)b.box(sx,5.85-j*.62,.64,.4,.16,.05,neon)
+      b.box(0,3.62,.42,Math.min(f.width-1,9),.09,.06,neon)
+    }
     art.pop()
     b.pop()
   }
