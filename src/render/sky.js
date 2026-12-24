@@ -62,15 +62,15 @@ export function firmament(ctx,sky){
         vec3 back=texture2D(leeward,u2).rgb;
         float cloud=dot(back,vec3(.31,.56,.13));
         vec3 direct=texture2D(dye,unroll).rgb;
-        vec3 celadon=mix(vec3(1.,.58,.60),vec3(.16,.24,.68),smoothstep(-.02,.83,height));
+        vec3 celadon=mix(vec3(.96,.674,.68),vec3(.239,.292,.585),smoothstep(-.02,.83,height));
         vec3 cool=mix(celadon,back*vec3(.92,.934,1.03)+vec3(.07,-.021,.028),.78);
-        vec3 zenith=vec3(.07,.13,.50);
+        vec3 zenith=vec3(.117,.167,.406);
         direct=mix(direct,zenith,smoothstep(.382,.88,height));
         vec3 air=mix(cool,direct,west);
         air=mix(air,zenith,smoothstep(.817,1.445,height));
         float clouds=(mix(cloud,dot(direct,vec3(.31,.56,.13)),west)-.45)*(1.-smoothstep(.54,1.05,height));
         float nightPhase=max(0.,glowDir);
-        vec3 evening=mix(vec3(.14,.28,.68)+vec3(.34,.09,.02)*pow(nightPhase,4.),vec3(.01,.05,.26),smoothstep(-.055,.413,height));
+        vec3 evening=mix(vec3(.214,.314,.572)+vec3(.279,.103,.052)*pow(nightPhase,4.),vec3(.025,.071,.203),smoothstep(-.055,.413,height));
         evening+=vec3(.222,.166,.287)*clouds*(1.-.71*h);
         evening+=vec3(.116,.049,.101)*back.r*back.r*(1.-h)*(1.-west);
         evening+=vec3(.068,.005,.082)*smoothstep(-.8,.87,east.x)*(1.-h);
@@ -91,14 +91,10 @@ export function firmament(ctx,sky){
           +exp((starward-1.)*85.)*vec3(.406,.195,.055)
           +exp((starward-1.)*570.)*vec3(.531,.34,.116);
         air+=(sunset+disc*vec3(1.88,1.70,1.27))*(1.-night);
-        vec3 real=mix(vec3(1.02,.66,.44),vec3(.20,.44,.82),smoothstep(-.04,.65,height));
+        vec3 real=mix(vec3(.982,.716,.572),vec3(.29,.47,.73),smoothstep(-.04,.65,height));
         real+=vec3(.9,.65,.37)*(pow(max(0.,starward),70.)+disc);
         air=mix(real*(1.-.66*night),air,paint);
-        air=mix(air,vec3(.24,.16,.52)*(1.-.68*night),1.-smoothstep(-.16,.012,height));
-        // The whole gradient is pushed away from its grey: a saturated
-        // dusk, rose at the horizon into deep violet-blue overhead.
-        float skyGrey=dot(air,vec3(.265,.61,.125));
-        air=max(vec3(0.),skyGrey+(air-skyGrey)*1.32);
+        air=mix(air,vec3(.26,.227,.446)*(1.-.68*night),1.-smoothstep(-.16,.012,height));
         gl_FragColor=vec4(air,1.);
       }`,
     side:T.BackSide,depthWrite:false

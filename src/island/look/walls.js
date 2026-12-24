@@ -7,12 +7,12 @@
 // both lit and shaded masonry carry the old city's saturation.
 
 // How far from grey (1 leaves the walls as they are).
-export const CHROMA = 1.52
+export const CHROMA = 1.2
 
 // After dark, further: the old city's night is a deep, saturated blue, and
 // the island's taller night walls fall toward grey-blue without it (and
 // fill more of a night view than the old city's, which shows sky and river).
-export const NIGHT_CHROMA = 2.15
+export const NIGHT_CHROMA = 1.9
 
 export const chromaGlsl = (amount,dark = amount) => /* glsl */`
   {
