@@ -292,6 +292,19 @@ void main(){
   lit=mix(raw,lit,paint);
   lit*=grip;
   lit=mix(lit,base*max(1.,glow),clamp(glow,0.,1.));
+  // Wet asphalt reflecting neon at night. kind 12 is asphalt
+  // (src/world/batch.js kinds list), kept to flat street-level surfaces.
+  float isRoad = (k==12 ? 1. : 0.) * step(.88, N.y) * (1. - smoothstep(.5, 2.5, p.y));
+  if (isRoad > .01 && night > .01) {
+    float wetPatch = smoothstep(.38, .66, w.r * .65 + b.a * .35);
+    float glance = 1. - clamp(dot(eye, N), 0., 1.);
+    vec3 reflDir = reflect(-eye, N);
+    float neonMix = smoothstep(-.5, .5, sin(p.x * .18 + p.z * .11 + b.g * 3.1));
+    vec3 neonRefl = mix(vec3(.12, .95, 1.15), vec3(1.25, .18, .72), neonMix);
+    float sunGlint = pow(max(0., dot(reflDir, sun)), 14.);
+    vec3 roadGlow = neonRefl * (.18 + .55 * glance * glance) + vec3(1.15, .42, .16) * sunGlint * .35;
+    lit = mix(lit, lit * .62 + roadGlow, wetPatch * night * isRoad * .72);
+  }
   /* finish */
   // A cool shadow on the masonry picks up the same copper as the
   // high windows on the opposite side of the avenue.
